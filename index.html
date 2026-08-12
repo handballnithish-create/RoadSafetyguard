@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoadGuard AI — Live Safety Console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header>
+      <div class="brand"><span class="shield">⌁</span><span>RoadGuard <b>AI</b></span></div>
+      <div class="trip"><span class="dot"></span> Trip monitoring active <span id="clock"></span></div>
+    </header>
+    <section class="hero">
+      <div><p class="eyebrow">PREDICTIVE ROAD SAFETY</p><h1>Drive with early warning.</h1><p class="sub">Simulated IMU road sensing, real-time risk scoring and crash-response readiness.</p></div>
+      <div class="controls"><button id="simulate">Simulate road impact</button><button class="quiet" id="reset">Reset trip</button></div>
+    </section>
+    <section class="dashboard">
+      <article class="score-card">
+        <p class="label">LIVE ACCIDENT RISK</p>
+        <div class="score-wrap"><div class="gauge"><span id="risk">18</span><small>/100</small></div><div><strong id="riskLabel">LOW</strong><p id="riskReason">Smooth motion; no hazard close by.</p></div></div>
+        <div class="bar"><i id="riskBar"></i></div>
+      </article>
+      <article class="metric"><p class="label">IMU VIBRATION</p><strong id="vibration">0.12 g</strong><span>Vertical acceleration</span></article>
+      <article class="metric"><p class="label">CURRENT SPEED</p><strong id="speed">42 km/h</strong><span>Safe for this segment</span></article>
+      <article class="metric"><p class="label">VALIDATED HAZARDS</p><strong id="hazards">3</strong><span>Within 2 km</span></article>
+    </section>
+    <section class="content-grid">
+      <article class="map-card">
+        <div class="card-title"><div><p class="eyebrow">HAZARD MAP</p><h2>Approaching road intelligence</h2></div><span class="map-status">Live updates</span></div>
+        <div class="map" aria-label="stylised hazard map"><div class="road road-a"></div><div class="road road-b"></div><div class="route"><i></i></div><span class="pin p1">!</span><span class="pin p2">!</span><span class="pin p3">!</span><span class="car">▲</span><div class="map-legend"><b>▲ You</b><span>! Validated hazard</span></div></div>
+        <div id="hazardDetail" class="hazard-detail"><b>Clear route ahead</b><span>Monitoring for vibration anomalies and verified reports.</span></div>
+      </article>
+      <aside class="alerts-card">
+        <p class="eyebrow">DRIVER ALERTS</p><h2>Stay informed, not distracted.</h2>
+        <div id="alerts" class="alerts"><div class="alert good"><b>✓ Monitoring enabled</b><span>IMU + location context are active.</span></div><div class="alert"><b>Road conditions normal</b><span>Next verified hazard: 1.8 km.</span></div></div>
+        <div class="response"><div><p class="label">CRASH RESPONSE</p><b id="responseText">Ready if a severe impact is detected</b></div><button id="checkIn">I’m safe</button></div>
+      </aside>
+    </section>
+    <section class="how"><p class="eyebrow">HOW ROADGUARD AI WORKS</p><div><span><b>01</b> Capture IMU motion</span><span><b>02</b> Classify road events</span><span><b>03</b> Score risk</span><span><b>04</b> Alert &amp; share hazards</span></div></section>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
